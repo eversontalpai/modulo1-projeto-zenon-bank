@@ -100,4 +100,23 @@ public record Transaction(
         }
 
     }
+
+    public static void prepareteTransaction(PreparedStatement ps,String line) {
+        try {
+            String[] coluns = line.split(",");
+            ps.setInt(1, Integer.parseInt(coluns[0]));
+            ps.setString(2, coluns[1]);
+            ps.setBigDecimal(3, new BigDecimal(coluns[2]));
+            ps.setString(4,  coluns[3]);
+            ps.setBigDecimal(5, new BigDecimal(coluns[4]));
+            ps.setBigDecimal(6, new BigDecimal(coluns[5]));
+            ps.setString(7, coluns[6]);
+            ps.setBigDecimal(8, new BigDecimal(coluns[7]));
+            ps.setBigDecimal(9, new BigDecimal(coluns[8]));
+            ps.setBoolean(10, coluns[9].equals("1"));
+            ps.setBoolean(11,  coluns[10].equals("1"));
+        } catch (IllegalArgumentException | SQLException e) {
+            IO.println("Erro: " + line + e.getClass().getName() + ": " + e.getMessage());
+        }
+    }
 }
