@@ -26,7 +26,7 @@ public class Main {
 //       findName(rep);
 //       rep.findAll();
         var startList = System.nanoTime();
-        rep.saveAll("PS_20174392719_1491204439457_log.csv",10_000);
+        rep.saveAll("PS_20174392719_1491204439457_log.csv",10_000_000);
         var endList = System.nanoTime();
         IO.println("Tempo para salvar: "+ (endList-startList));
     }
